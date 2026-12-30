@@ -4,6 +4,11 @@ CONFIG="/etc/roboos/system.conf"
 
 case "$1" in
 
+    win)
+        shift
+        exec robowin "$@"
+        ;;
+
     info)
         echo "RoboOS"
         echo "--------------------------------"
