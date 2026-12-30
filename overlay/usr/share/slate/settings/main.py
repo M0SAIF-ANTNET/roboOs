@@ -273,12 +273,6 @@ class SlateSettings(Gtk.Application):
 
             f"Bluetooth: {info['bluetooth']}",
 
-            f"ROS: "
-            + (
-                info["ros"]["distro"]
-                if info["ros"]["installed"]
-                else "Not installed"
-            ),
 
             f"Workspace: "
             + (
