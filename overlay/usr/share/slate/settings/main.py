@@ -109,7 +109,7 @@ class SlateSettings(Gtk.Application):
 
             "Storage": self.storage_page(),
 
-            "CPU &amp; Memory": self.hardware_page(),
+            "CPU & Memory": self.hardware_page(),
 
             "GPU": self.gpu_page(),
 
@@ -124,8 +124,6 @@ class SlateSettings(Gtk.Application):
             "Serial": self.serial_page(),
 
             "CAN": self.can_page(),
-
-            "ROS": self.ros_page(),
 
             "Workspace": self.workspace_page(),
 
@@ -1981,7 +1979,7 @@ class SlateSettings(Gtk.Application):
         box = self.page_container()
 
         box.append(
-            self.section("CPU &amp; Memory")
+            self.section("CPU & Memory")
         )
 
         cpu = system.cpu_info()

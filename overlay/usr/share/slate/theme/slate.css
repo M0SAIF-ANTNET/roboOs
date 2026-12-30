@@ -1,78 +1,129 @@
+/* Slate — settings window */
+
 window {
-    background: #101419;
-    color: #e8edf2;
-}
-
-button {
-    background: #18212a;
-    color: #e8edf2;
-    border: 1px solid #263440;
-    border-radius: 8px;
-    padding: 9px 14px;
-}
-
-button:hover {
-    background: #21303c;
-}
-
-button:checked,
-button:active {
-    background: #245fa8;
-    color: #ffffff;
-}
-
-entry {
-    background: #151c22;
-    color: #e8edf2;
-}
-
-label {
-    color: #d7dee5;
+    background: #0b0d10;
+    color: #e8eaed;
+    font-size: 14px;
 }
 
 .sidebar {
-    background: #0c1116;
-    border-right: 1px solid #263440;
+    background: #0e1116;
+    border-right: 1px solid #1c2128;
+    padding: 18px 14px;
+}
+
+.sidebar button {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    color: #9aa2ad;
+    padding: 9px 14px;
+    margin: 2px 0;
+    font-size: 14px;
+}
+
+.sidebar button:hover {
+    background: #151a21;
+    color: #e8eaed;
+}
+
+.sidebar button:checked,
+.sidebar button.active {
+    background: #1b232b;
+    color: #ffffff;
+    border-color: #2a3441;
 }
 
 .sidebar-title {
-    color: #35c7d8;
+    color: #e8eaed;
+    font-weight: 700;
+    letter-spacing: -0.01em;
 }
 
 .page-title {
     color: #ffffff;
+    font-size: 26px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
 }
 
 .card {
-    background: #151d24;
-    border: 1px solid #263440;
-    border-radius: 10px;
-    padding: 16px;
+    background: #12151a;
+    border: 1px solid #1d2229;
+    border-radius: 14px;
+    padding: 18px 20px;
+}
+
+.card-title {
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 15px;
 }
 
 .about-logo-card {
-    background: #f2f4f6;
-    border: 1px solid #d5dbe0;
-    border-radius: 12px;
-    padding: 20px;
+    background: #12151a;
+    border: 1px solid #1d2229;
+    border-radius: 14px;
+    padding: 22px;
 }
 
+.dim-label, .muted {
+    color: #8b929c;
+}
+
+button.suggested-action {
+    background: #7ee787;
+    color: #07120a;
+    border: none;
+    border-radius: 9px;
+    font-weight: 600;
+    padding: 8px 16px;
+}
 
 switch {
-    min-width: 48px;
-    min-height: 26px;
+    min-width: 46px;
+    min-height: 24px;
+}
+
+switch:checked {
+    background: #7ee787;
 }
 
 switch slider {
-    min-width: 22px;
-    min-height: 22px;
+    min-width: 20px;
+    min-height: 20px;
 }
 
-passwordentry {
-    background: #151c22;
-    color: #e8edf2;
-    border: 1px solid #263440;
-    border-radius: 8px;
-    padding: 8px;
+passwordentry, entry {
+    background: #12151a;
+    color: #e8eaed;
+    border: 1px solid #232a33;
+    border-radius: 9px;
+    padding: 8px 10px;
 }
 
+combobox button, dropdown button {
+    background: #12151a;
+    border: 1px solid #232a33;
+    border-radius: 9px;
+    color: #e8eaed;
+}
+
+progressbar trough {
+    background: #1a2027;
+    border-radius: 6px;
+    min-height: 8px;
+}
+
+progressbar progress {
+    background: linear-gradient(90deg, #7ee787, #79c0ff);
+    border-radius: 6px;
+    min-height: 8px;
+}
+
+scrollbar slider {
+    background: #2a323c;
+    border-radius: 6px;
+    min-width: 8px;
+}
