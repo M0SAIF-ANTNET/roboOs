@@ -1,6 +1,6 @@
 # Running Windows programs as if they were native
 
-The goal: a robotics or AI engineer opens a Windows-only tool and it just works.
+The goal: someone opens a Windows-only program and it just works.
 No Wine prefix to configure, no terminal window, no "Windows program" second class
 citizen. It appears in the menu, opens its files, and behaves like any other app.
 

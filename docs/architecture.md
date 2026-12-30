@@ -1,6 +1,6 @@
 # How RoboOS is put together
 
-RoboOS is an Ubuntu 24.04 LTS image with a thin, opinionated layer on top. Nothing
+RoboOS is a light Ubuntu 24.04 LTS image with a thin, opinionated layer on top. Nothing
 about the base system is patched; the layer is files dropped on a stock rootfs.
 
 ## Configuration — `/etc/roboos`
