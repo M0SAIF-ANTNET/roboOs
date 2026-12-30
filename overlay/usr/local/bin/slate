@@ -79,10 +79,6 @@ case "$1" in
         exec xfce4-settings-manager
         ;;
 
-    system)
-        exec python3 /usr/share/slate/settings/main.py
-        ;;
-
     workspace)
         echo "Slate Workspace"
         echo "--------------------------------"

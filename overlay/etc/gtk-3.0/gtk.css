@@ -1,0 +1,43 @@
+/* Slate: shared look for GTK apps, including the XFCE settings manager */
+@define-color theme_selected_bg_color #7ee787;
+@define-color theme_selected_fg_color #07120a;
+@define-color accent_color #7ee787;
+
+window, dialog {
+    border-radius: 12px;
+}
+
+headerbar, .titlebar {
+    background: #0e1116;
+    border-bottom: 1px solid #1c2128;
+    box-shadow: none;
+}
+
+headerbar title {
+    font-weight: 600;
+}
+
+button {
+    border-radius: 9px;
+}
+
+button.suggested-action {
+    background: #7ee787;
+    color: #07120a;
+    border: none;
+    font-weight: 600;
+}
+
+.xfce4-panel {
+    background-color: rgba(14,17,22,0.82);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.xfce4-panel button {
+    border-radius: 8px;
+    padding: 2px 8px;
+}
+
+switch:checked {
+    background: #7ee787;
+}
