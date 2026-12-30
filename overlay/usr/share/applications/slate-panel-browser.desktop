@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Slate Browser
+GenericName=Web Browser
+Comment=Open the Slate web browser
+Exec=slate-browser
+Icon=web-browser
+Terminal=false
+Categories=Network;WebBrowser;
+StartupNotify=true
+
+NoDisplay=true

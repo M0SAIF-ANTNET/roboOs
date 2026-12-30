@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Slate Settings
+GenericName=System Settings
+Comment=Configure Slate
+Exec=slate settings
+Icon=preferences-system
+Terminal=false
+Categories=Settings;
+StartupNotify=true
+
+NoDisplay=true

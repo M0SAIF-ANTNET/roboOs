@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Slate Terminal
+GenericName=Terminal
+Comment=Open the Slate terminal
+Exec=xfce4-terminal
+Icon=utilities-terminal
+Terminal=false
+Categories=Utility;
+StartupNotify=true
+
+NoDisplay=true

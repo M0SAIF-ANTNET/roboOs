@@ -1,0 +1,98 @@
+#!/usr/bin/env bash
+
+CONFIG="/etc/slate/system.conf"
+
+case "$1" in
+
+    win)
+        shift
+        exec slatewin "$@"
+        ;;
+
+    info)
+        echo "Slate"
+        echo "--------------------------------"
+        [ -f "$CONFIG" ] && cat "$CONFIG"
+        echo
+        echo "Kernel: $(uname -r)"
+        echo "Architecture: $(uname -m)"
+        ;;
+
+    doctor)
+        echo "Slate Doctor"
+        echo "--------------------------------"
+
+        printf "Network: "
+        if command -v nmcli >/dev/null 2>&1 && nmcli general status >/dev/null 2>&1; then
+            echo "OK"
+        else
+            echo "CHECK"
+        fi
+
+        printf "USB tools: "
+        command -v lsusb >/dev/null 2>&1 && echo "OK" || echo "MISSING"
+
+        printf "PCI tools: "
+        command -v lspci >/dev/null 2>&1 && echo "OK" || echo "MISSING"
+
+        printf "Python: "
+        command -v python3 >/dev/null 2>&1 && echo "OK" || echo "MISSING"
+
+        printf "CMake: "
+        command -v cmake >/dev/null 2>&1 && echo "OK" || echo "MISSING"
+
+        printf "Git: "
+        command -v git >/dev/null 2>&1 && echo "OK" || echo "MISSING"
+
+        printf "GDB: "
+        command -v gdb >/dev/null 2>&1 && echo "OK" || echo "MISSING"
+        ;;
+
+    devices)
+        echo "Slate Devices"
+        echo "--------------------------------"
+
+        echo
+        echo "[USB]"
+        if command -v lsusb >/dev/null 2>&1; then
+            lsusb
+        else
+            echo "lsusb unavailable"
+        fi
+
+        echo
+        echo "[PCI]"
+        if command -v lspci >/dev/null 2>&1; then
+            lspci
+        else
+            echo "lspci unavailable"
+        fi
+
+        echo
+        echo "[Network]"
+        if command -v nmcli >/dev/null 2>&1; then
+            nmcli device status
+        fi
+        ;;
+
+    settings)
+        exec python3 /usr/share/slate/settings/main.py
+        ;;
+
+    workspace)
+        echo "Slate Workspace"
+        echo "--------------------------------"
+        echo "Default workspace: ~/dev_ws"
+        ;;
+
+    *)
+        echo "Slate command interface"
+        echo
+        echo "Usage:"
+        echo "  slate info"
+        echo "  slate doctor"
+        echo "  slate devices"
+        echo "  slate settings"
+        echo "  slate workspace"
+        ;;
+esac

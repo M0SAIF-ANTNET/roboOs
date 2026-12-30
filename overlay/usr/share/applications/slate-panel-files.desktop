@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Slate Files
+GenericName=File Manager
+Comment=Open Slate Files
+Exec=thunar
+Icon=system-file-manager
+Terminal=false
+Categories=System;FileTools;
+StartupNotify=true
+
+NoDisplay=true

@@ -1,4 +1,4 @@
-# Building the RoboOS ISO
+# Building the Slate ISO
 
 The current image was produced with [cubic](https://github.com/PJ-Singh-001/Cubic) from
 `ubuntu-24.04.5-live-server-amd64.iso` (Noble). The steps below reproduce it.
@@ -15,7 +15,7 @@ cubic unpacks the ISO into a chroot and drops you into a terminal inside it.
 
 ## 2. Install the desktop and hardware stack
 
-RoboOS boots to a terminal. The graphical session is XFCE on Xorg, started with
+Slate boots to a terminal. The graphical session is XFCE on Xorg, started with
 `startx`; there is no display manager. Inside the chroot:
 
 ```bash
@@ -33,8 +33,8 @@ Copy this repository into the chroot and run the installer against `/`:
 sudo ./build/apply-overlay.sh /
 ```
 
-That writes the `robo` CLI, the Python modules under `/usr/local/lib/roboos`,
-the configs in `/etc/roboos`, the settings app, theme, branding, and the
+That writes the `slate` CLI, the Python modules under `/usr/local/lib/slate`,
+the configs in `/etc/slate`, the settings app, theme, branding, and the
 desktop entries and menu category.
 
 ## 4. Finish the image
@@ -45,5 +45,5 @@ cubic writes the ISO next to the original and prints its MD5.
 ## 5. Test before shipping
 
 Boot the ISO in a VM (the build VM used `qemu-system-x86_64` with an OVMF
-firmware vars file), check `robo info`, `robo doctor`, `robo devices`, then
-`robo settings` and `robo workspace` under X.
+firmware vars file), check `slate info`, `slate doctor`, `slate devices`, then
+`slate settings` and `slate workspace` under X.

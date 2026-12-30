@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Slate Doctor
+Comment=Check the Slate development environment
+Exec=xfce4-terminal --command="slate doctor"
+Icon=utilities-terminal
+Terminal=false
+Categories=Robotics;Development;
+StartupNotify=true

@@ -1,0 +1,3 @@
+# Slate environment
+export SLATE_VERSION="0.1"
+export SLATE_NAME="Slate"

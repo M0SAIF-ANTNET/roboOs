@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Slate Workspace
+GenericName=Robotics Workspace
+Comment=Open the default Slate  workspace
+Exec=/usr/local/lib/slate/open-workspace.sh
+Icon=folder
+Terminal=false
+Categories=Development;
+StartupNotify=true
+Keywords=;workspace;ROS;development;
