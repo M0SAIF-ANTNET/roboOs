@@ -2,9 +2,9 @@
 Version=1.0
 Type=Application
 Name=Slate Doctor
-Comment=Check the Slate development environment
+Comment=Check that the Slate toolchain is in place
 Exec=xfce4-terminal --command="slate doctor"
 Icon=utilities-terminal
 Terminal=false
-Categories=Robotics;Development;
+Categories=Development;Utility;
 StartupNotify=true
