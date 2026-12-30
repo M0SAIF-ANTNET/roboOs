@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# slate sec - what protects this machine, and turn it on.
+set -uo pipefail
+have() { command -v "$1" >/dev/null 2>&1; }
+
+status() {
+    printf '%-22s' "firewall:"
+    if have ufw && sudo ufw status 2>/dev/null | grep -q "Status: active"; then
+        echo "active ($(sudo ufw status 2>/dev/null | grep -c ALLOW) rules)"
+    else
+        echo "off"
+    fi
+    printf '%-22s' "apparmor:"
+    if [ -d /sys/kernel/security/apparmor ]; then
+        echo "$(sudo aa-status 2>/dev/null | head -1 || echo enabled)"
+    else
+        echo "not active"
+    fi
+    printf '%-22s' "security updates:"
+    if [ -f /etc/apt/apt.conf.d/50unattended-upgrades ] && grep -q 'security' /etc/apt/apt.conf.d/50unattended-upgrades 2>/dev/null; then
+        echo "automatic"
+    else
+        echo "manual"
+    fi
+    printf '%-22s' "kernel hardening:"
+    [ -f /etc/sysctl.d/90-slate-hardening.conf ] && echo "applied" || echo "not applied"
+    printf '%-22s' "root login:"
+    if grep -q '^PermitRootLogin no' /etc/ssh/sshd_config 2>/dev/null; then echo "disabled"; else echo "see /etc/ssh/sshd_config"; fi
+}
+
+apply() {
+    if have ufw; then
+        sudo ufw --force default deny incoming >/dev/null 2>&1
+        sudo ufw --force default allow outgoing >/dev/null 2>&1
+        sudo ufw --force enable >/dev/null 2>&1
+    fi
+    sudo systemctl enable --now apparmor >/dev/null 2>&1 || true
+    sudo sysctl --system >/dev/null 2>&1 || true
+    sudo systemctl enable --now unattended-upgrades >/dev/null 2>&1 || true
+    echo "Security defaults applied."
+}
+
+case "${1:-status}" in
+    status|"") status ;;
+    apply) apply ;;
+    *) echo "usage: slate sec [status|apply]" >&2; exit 1 ;;
+esac

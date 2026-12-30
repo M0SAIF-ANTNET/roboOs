@@ -1,0 +1,19 @@
+[Unit]
+Description=Slate first-run setup
+After=network-online.target getty@tty1.service
+Wants=network-online.target
+Conflicts=getty@tty1.service
+ConditionPathExists=!/var/lib/slate/.firstboot-done
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/lib/slate/firstboot.sh
+StandardInput=tty
+StandardOutput=tty
+TTYPath=/dev/tty1
+TTYReset=yes
+TTYVHangup=yes
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,11 @@
+[Unit]
+Description=Slate security defaults
+After=network.target ufw.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/slate-sec apply
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

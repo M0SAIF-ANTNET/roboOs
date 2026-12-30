@@ -1,0 +1,89 @@
+#!/usr/bin/env bash
+# slate app - install, remove and list applications. One command, whatever the source.
+set -uo pipefail
+
+die() { echo "slate app: $*" >&2; exit 1; }
+have() { command -v "$1" >/dev/null 2>&1; }
+
+usage() {
+    cat <<'H'
+slate app install <name|file.deb|file.exe|flatpak-id>   install something
+slate app remove <name>                                  remove it again
+slate app list                                           what is installed
+slate app search <words>                                 look for something
+H
+}
+
+install_any() {
+    local target="$1"
+    case "$target" in
+        *.exe|*.msi)
+            have slatewin || die "slatewin is missing"
+            exec slatewin install "$target"
+            ;;
+        *.deb)
+            [ -f "$target" ] || die "no such file: $target"
+            sudo apt install -y "./$target"
+            ;;
+        *.flatpakref)
+            have flatpak || die "flatpak is not installed"
+            flatpak install -y --user "$target"
+            ;;
+        *)
+            if apt-cache show "$target" >/dev/null 2>&1; then
+                sudo apt install -y "$target"
+            elif have flatpak && flatpak remotes 2>/dev/null | grep -q flathub \
+                 && flatpak search "$target" 2>/dev/null | grep -qi "$target"; then
+                flatpak install -y flathub "$target"
+            elif have snap && snap find "$target" >/dev/null 2>&1; then
+                sudo snap install "$target"
+            else
+                echo "Nothing called \"$target\" in apt, flatpak or snap." >&2
+                echo "Try: slate app search $target" >&2
+                return 1
+            fi
+            ;;
+    esac
+}
+
+case "${1:-}" in
+    install|i)
+        shift
+        [ $# -ge 1 ] || die "usage: slate app install <name|file>"
+        install_any "$@"
+        ;;
+    remove|rm)
+        shift
+        [ $# -ge 1 ] || die "usage: slate app remove <name>"
+        if slatewin list 2>/dev/null | grep -qi "^$1 "; then
+            slatewin remove "$1"
+        elif have flatpak && flatpak list --app --columns=application 2>/dev/null | grep -qx "$1"; then
+            flatpak uninstall -y "$1"
+        else
+            sudo apt remove -y "$1"
+        fi
+        ;;
+    list|ls)
+        echo "System packages installed by hand:"
+        apt-mark showmanual 2>/dev/null | head -40
+        if have flatpak; then
+            echo
+            echo "Flatpaks:"
+            flatpak list --app --columns=name,application 2>/dev/null || true
+        fi
+        echo
+        echo "Windows programs:"
+        slatewin list 2>/dev/null || true
+        ;;
+    search|s)
+        shift
+        [ $# -ge 1 ] || die "usage: slate app search <words>"
+        apt-cache search "$*" 2>/dev/null | head -20
+        if have flatpak; then
+            echo
+            flatpak search "$*" 2>/dev/null | head -10 || true
+        fi
+        ;;
+    ""|-h|--help|help) usage ;;
+    *) die "unknown command: $1 (try slate app help)" ;;
+esac

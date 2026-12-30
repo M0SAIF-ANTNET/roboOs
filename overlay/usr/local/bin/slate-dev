@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+# slate dev - the small things a programmer does every day.
+set -uo pipefail
+usage() {
+    cat <<'H'
+slate dev new <name> [python|node|c|cpp]   start a project in ~/dev_ws
+slate dev serve [port]                     serve the current folder over http
+slate dev ports                            what is listening
+slate dev ip                               addresses on this machine
+slate dev logs [unit]                      follow the system log, or one unit
+slate dev backup [target]                  tar the current folder with a timestamp
+slate dev size                             what is eating the disk
+H
+}
+case "${1:-}" in
+    new)
+        shift
+        name="${1:-}"; lang="${2:-python}"
+        [ -n "$name" ] || { usage; exit 1; }
+        dir="$HOME/dev_ws/$name"
+        mkdir -p "$dir" && cd "$dir" || exit 1
+        case "$lang" in
+            python) printf 'print("hello from %s")\n' "$name" > main.py
+                    printf '__pycache__/\n.venv/\n' > .gitignore ;;
+            node)   printf '{\n  "name": "%s",\n  "version": "0.1.0",\n  "type": "module",\n  "scripts": { "start": "node index.js" }\n}\n' "$name" > package.json
+                    printf 'console.log("hello from %s")\n' "$name" > index.js
+                    printf 'node_modules/\n' > .gitignore ;;
+            c)      printf '#include <stdio.h>\n\nint main(void) {\n    puts("hello from %s");\n    return 0;\n}\n' "$name" > main.c
+                    printf 'main\n' > .gitignore ;;
+            cpp)    printf '#include <iostream>\n\nint main() {\n    std::cout << "hello from %s\\n";\n    return 0;\n}\n' "$name" > main.cpp
+                    printf 'main\n' > .gitignore ;;
+            *) echo "slate dev: unknown language $lang" >&2; exit 1 ;;
+        esac
+        [ -d .git ] || git init -q 2>/dev/null || true
+        echo "Created $dir ($lang)"
+        ;;
+    serve)
+        port="${2:-8000}"
+        if command -v python3 >/dev/null; then
+            echo "Serving $(pwd) on http://localhost:$port  (ctrl-c to stop)"
+            python3 -m http.server "$port"
+        else
+            echo "slate dev: python3 is missing" >&2; exit 1
+        fi
+        ;;
+    ports)
+        if command -v ss >/dev/null; then ss -tulpn; else netstat -tulpn; fi
+        ;;
+    ip)
+        ip -brief address 2>/dev/null || ifconfig
+        ;;
+    logs)
+        if [ -n "${2:-}" ]; then journalctl -u "$2" -f; else journalctl -f; fi
+        ;;
+    backup)
+        target="${2:-$HOME/backups}"
+        mkdir -p "$target"
+        out="$target/$(basename "$PWD")-$(date +%Y%m%d-%H%M%S).tar.gz"
+        tar --exclude=.git --exclude=node_modules --exclude=.venv -czf "$out" . \
+            && echo "Wrote $out"
+        ;;
+    size)
+        du -h --max-depth=1 "${1:-.}" 2>/dev/null | sort -h | tail -15
+        ;;
+    ""|-h|--help|help) usage ;;
+    *) echo "slate dev: unknown command: $1" >&2; usage; exit 1 ;;
+esac

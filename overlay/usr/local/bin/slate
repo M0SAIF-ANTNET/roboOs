@@ -85,6 +85,14 @@ case "$1" in
         echo "Default workspace: ~/dev_ws"
         ;;
 
+    ask)       shift; exec slate-ask "$@" ;;
+    app)       shift; exec slate-app "$@" ;;
+    dev)       shift; exec slate-dev "$@" ;;
+    sec)       shift; exec slate-sec "$@" ;;
+    update)    shift; sudo apt update && sudo apt -y full-upgrade ;;
+    clean)     shift; sudo apt -y autoremove && sudo apt -y clean ;;
+    firstboot) shift; exec /usr/local/lib/slate/firstboot.sh "$@" ;;
+
     *)
         echo "Slate command interface"
         echo

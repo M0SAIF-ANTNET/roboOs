@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""slate ask - say what you want in plain words, get the command, run it.
+
+Runs entirely on this machine: no request leaves it once the model is pulled.
+"""
+import os
+import re
+import shutil
+import subprocess
+import sys
+
+MODEL = os.environ.get("SLATE_AI_MODEL", "qwen2.5-coder:1.5b")
+PROMPT = (
+    "You are the command assistant inside a Linux terminal. "
+    "The user describes a task, sometimes in Arabic, sometimes in English. "
+    "Answer with exactly one bash command that does it. "
+    "No explanation, no markdown, no backticks, no comments. One line."
+)
+
+USAGE = """slate ask "<what you want>"     print the command and offer to run it
+slate ask --dry "<what you want>"   only print it
+slate ask --yes "<what you want>"   run it without asking
+slate ask --setup                   install the offline assistant now"""
+
+
+def engine():
+    if shutil.which("ollama"):
+        return "ollama"
+    if shutil.which("llama-cli"):
+        return "llama"
+    return None
+
+
+def ask_model(question):
+    eng = engine()
+    if eng == "ollama":
+        r = subprocess.run(["ollama", "run", MODEL, f"{PROMPT}\n\nTask: {question}"],
+                           capture_output=True, text=True)
+    elif eng == "llama":
+        model_path = os.path.expanduser("~/.local/share/slate/model.gguf")
+        if not os.path.exists(model_path):
+            sys.exit("slate ask: no model at " + model_path + " (run slate ask --setup)")
+        r = subprocess.run(["llama-cli", "-m", model_path, "-p",
+                            f"{PROMPT}\n\nTask: {question}", "-n", "128", "--no-display-prompt"],
+                           capture_output=True, text=True)
+    else:
+        sys.exit("slate ask: the assistant is not installed yet. Run: slate ask --setup")
+    return r.stdout.strip()
+
+
+def clean(text):
+    lines = [l.strip() for l in text.splitlines() if l.strip()]
+    for line in lines:
+        line = line.strip("`")
+        line = re.sub(r"^\$ ?", "", line)
+        if line.startswith(("bash", "sh ", "shell")):
+            continue
+        if line:
+            return line
+    return ""
+
+
+def setup():
+    if not shutil.which("curl"):
+        sys.exit("slate ask: curl is missing")
+    print("Installing the offline assistant. This downloads once, then works without a network.")
+    subprocess.run("curl -fsSL https://ollama.com/install.sh | sh", shell=True, check=False)
+    subprocess.run(["systemctl", "enable", "--now", "ollama"], check=False)
+    print(f"Pulling {MODEL} (about a gigabyte)...")
+    subprocess.run(["ollama", "pull", MODEL], check=False)
+    print("Done. Try: slate ask \"show me the biggest files here\"")
+
+
+def main():
+    args = sys.argv[1:]
+    dry = "--dry" in args
+    yes = "--yes" in args
+    args = [a for a in args if a not in ("--dry", "--yes")]
+    if not args or args[0] in ("-h", "--help", "help"):
+        print(USAGE)
+        return
+    if args[0] == "--setup":
+        setup()
+        return
+    question = " ".join(args)
+    command = clean(ask_model(question))
+    if not command:
+        sys.exit("slate ask: the assistant did not answer with a command")
+    print(command)
+    if dry:
+        return
+    if not yes:
+        try:
+            answer = input("run it? [Y/n] ").strip().lower()
+        except EOFError:
+            return
+        if answer not in ("", "y", "yes"):
+            return
+    subprocess.run(command, shell=True)
+
+
+if __name__ == "__main__":
+    main()
