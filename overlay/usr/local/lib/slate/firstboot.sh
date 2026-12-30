@@ -28,7 +28,10 @@ case "${answer:-y}" in
         ;;
 esac
 
-mkdir -p /home/"${SUDO_USER:-$(logname 2>/dev/null || echo shon)}"/dev_ws 2>/dev/null || true
+target_user="${SUDO_USER:-$(logname 2>/dev/null || id -un)}"
+if [ -n "$target_user" ] && [ "$target_user" != "root" ]; then
+    mkdir -p "/home/$target_user/dev_ws" 2>/dev/null || true
+fi
 mkdir -p /var/lib/slate
 touch "$MARK"
 echo
