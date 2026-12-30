@@ -34,7 +34,7 @@ def load_css():
         )
 
 
-class RoboSettings(Gtk.Application):
+class SlateSettings(Gtk.Application):
 
     def __init__(self):
         super().__init__(
@@ -2426,7 +2426,7 @@ class RoboSettings(Gtk.Application):
 
         box.append(
             self.section(
-                "Robotics Workspace"
+                "Developer Workspace"
             )
         )
 
@@ -2571,7 +2571,7 @@ class RoboSettings(Gtk.Application):
         logo_card.append(name)
 
         tagline = Gtk.Label(
-            label="Robotics-focused developer operating system"
+            label="A light, terminal-first system for programmers"
         )
 
         tagline.set_halign(Gtk.Align.CENTER)
@@ -2612,5 +2612,5 @@ class RoboSettings(Gtk.Application):
 
 
 if __name__ == "__main__":
-    app = RoboSettings()
+    app = SlateSettings()
     app.run()

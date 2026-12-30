@@ -209,7 +209,7 @@ def developer_info():
 
 def workspace_info():
     home = os.path.expanduser("~")
-    workspace = os.path.join(home, "robot_ws")
+    workspace = os.path.join(home, "dev_ws")
 
     return {
         "path": workspace,
