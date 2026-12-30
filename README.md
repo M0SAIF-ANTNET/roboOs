@@ -1502,3 +1502,36 @@ Built around:
 
 **Linux × Robotics × AI × Computer Vision × Hardware**
 
+## Repository layout
+
+```
+overlay/            the RoboOS layer, copied onto a stock Ubuntu 24.04 rootfs
+  etc/roboos/       system identity and session configuration
+  etc/profile.d/    exports ROBOOS_VERSION to every shell
+  usr/local/bin/    the robo command and robo-browser
+  usr/local/lib/    the Python layer: network, bluetooth, audio, display, power, system
+  usr/share/roboos/ the settings app, theme and branding
+  usr/share/applications/  the RoboOS menu entries
+build/              apply the overlay, build the ISO
+docs/               how the pieces fit together
+```
+
+## Build it
+
+```bash
+sudo ./build/apply-overlay.sh /      # onto a mounted image or a cubic chroot
+```
+
+`build/build-iso.md` walks the whole image: cubic project, desktop and hardware
+packages, overlay, generate, test in a VM. `docs/architecture.md` explains what
+each module wraps.
+
+## The robo command
+
+```
+robo info       name, version, base, kernel, architecture
+robo doctor     checks the tooling the system depends on
+robo devices    CPU, memory, GPU, USB, serial, CAN, camera, storage, ROS
+robo settings   opens the settings app
+robo workspace  sets up and opens the developer workspace
+```

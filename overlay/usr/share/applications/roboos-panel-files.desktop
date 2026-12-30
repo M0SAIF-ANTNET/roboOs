@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=RoboOS Files
+GenericName=File Manager
+Comment=Open RoboOS Files
+Exec=thunar
+Icon=system-file-manager
+Terminal=false
+Categories=System;FileTools;
+StartupNotify=true
+
+NoDisplay=true

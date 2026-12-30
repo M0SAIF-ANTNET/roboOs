@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=RoboOS Files
+GenericName=File Manager
+Comment=Manage files, robotics workspaces and connected devices
+Exec=thunar %U
+Icon=system-file-manager
+Terminal=false
+Categories=System;FileTools;
+StartupNotify=true
+MimeType=inode/directory;
+Keywords=files;file manager;storage;folders;robotics;workspace;devices;usb;

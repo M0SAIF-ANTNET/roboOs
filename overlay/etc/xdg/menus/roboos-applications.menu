@@ -1,0 +1,45 @@
+<!DOCTYPE Menu PUBLIC "-//freedesktop//DTD Menu 1.0//EN"
+ "http://www.freedesktop.org/standards/menu-spec/1.0/menu.dtd">
+
+<Menu>
+    <Name>RoboOS</Name>
+    <Directory>roboos-root.directory</Directory>
+
+    <Menu>
+        <Name>Robotics</Name>
+        <Directory>roboos-robotics.directory</Directory>
+        <Include>
+            <Filename>roboos-settings.desktop</Filename>
+            <Filename>roboos-devices.desktop</Filename>
+            <Filename>roboos-doctor.desktop</Filename>
+            <Filename>roboos-workspace.desktop</Filename>
+        </Include>
+    </Menu>
+
+    <Menu>
+        <Name>Development</Name>
+        <Directory>roboos-development.directory</Directory>
+        <Include>
+            <Filename>roboos-terminal.desktop</Filename>
+            <Filename>vim.desktop</Filename>
+            <Filename>htop.desktop</Filename>
+        </Include>
+    </Menu>
+
+    <Menu>
+        <Name>Hardware</Name>
+        <Directory>roboos-hardware.directory</Directory>
+        <Include>
+            <Filename>pavucontrol.desktop</Filename>
+        </Include>
+    </Menu>
+
+    <Menu>
+        <Name>Applications</Name>
+        <Directory>roboos-applications.directory</Directory>
+        <Include>
+            <Filename>roboos-files.desktop</Filename>
+            <Filename>roboos-browser.desktop</Filename>
+        </Include>
+    </Menu>
+</Menu>

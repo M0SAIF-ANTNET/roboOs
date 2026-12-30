@@ -1,0 +1,78 @@
+window {
+    background: #101419;
+    color: #e8edf2;
+}
+
+button {
+    background: #18212a;
+    color: #e8edf2;
+    border: 1px solid #263440;
+    border-radius: 8px;
+    padding: 9px 14px;
+}
+
+button:hover {
+    background: #21303c;
+}
+
+button:checked,
+button:active {
+    background: #245fa8;
+    color: #ffffff;
+}
+
+entry {
+    background: #151c22;
+    color: #e8edf2;
+}
+
+label {
+    color: #d7dee5;
+}
+
+.sidebar {
+    background: #0c1116;
+    border-right: 1px solid #263440;
+}
+
+.sidebar-title {
+    color: #35c7d8;
+}
+
+.page-title {
+    color: #ffffff;
+}
+
+.card {
+    background: #151d24;
+    border: 1px solid #263440;
+    border-radius: 10px;
+    padding: 16px;
+}
+
+.about-logo-card {
+    background: #f2f4f6;
+    border: 1px solid #d5dbe0;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+
+switch {
+    min-width: 48px;
+    min-height: 26px;
+}
+
+switch slider {
+    min-width: 22px;
+    min-height: 22px;
+}
+
+passwordentry {
+    background: #151c22;
+    color: #e8edf2;
+    border: 1px solid #263440;
+    border-radius: 8px;
+    padding: 8px;
+}
+

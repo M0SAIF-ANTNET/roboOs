@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=RoboOS Workspace
+GenericName=Robotics Workspace
+Comment=Open the default RoboOS robotics workspace
+Exec=/usr/local/lib/roboos/open-workspace.sh
+Icon=folder
+Terminal=false
+Categories=Development;
+StartupNotify=true
+Keywords=robotics;workspace;ROS;development;
