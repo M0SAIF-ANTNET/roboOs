@@ -71,7 +71,7 @@ case "$1" in
         echo
         echo "[Network]"
         if command -v nmcli >/dev/null 2>&1; then
-            nmcli device status
+            nmcli device status 2>/dev/null || echo "NetworkManager is not running"
         fi
         ;;
 
