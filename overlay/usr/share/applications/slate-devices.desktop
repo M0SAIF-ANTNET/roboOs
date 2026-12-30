@@ -2,9 +2,9 @@
 Version=1.0
 Type=Application
 Name=Slate Devices
-Comment=Inspect  hardware and system devices
+Comment=Inspect hardware and system devices
 Exec=xfce4-terminal --command="slate devices"
 Icon=computer
 Terminal=false
-Categories=Robotics;System;
+Categories=System;Monitor;
 StartupNotify=true
