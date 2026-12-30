@@ -127,3 +127,23 @@ scrollbar slider {
     border-radius: 6px;
     min-width: 8px;
 }
+
+.row {
+    padding: 11px 2px;
+    border-bottom: 1px solid #1a1f26;
+}
+
+.row:last-child {
+    border-bottom: none;
+}
+
+.row-key {
+    color: #8b929c;
+    font-size: 14px;
+}
+
+.row-value {
+    color: #e8eaed;
+    font-size: 14px;
+    font-weight: 600;
+}

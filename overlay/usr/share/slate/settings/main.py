@@ -284,9 +284,31 @@ class SlateSettings(Gtk.Application):
 
         for item in items:
 
-            box.append(
-                self.label(item)
+            text = str(item)
+
+            if ": " in text:
+                key, value = text.split(": ", 1)
+            else:
+                key, value = text, ""
+
+            row = Gtk.Box(
+                orientation=Gtk.Orientation.HORIZONTAL
             )
+
+            row.add_css_class("row")
+
+            key_label = Gtk.Label(label=key, xalign=0)
+            key_label.add_css_class("row-key")
+            key_label.set_hexpand(True)
+
+            value_label = Gtk.Label(label=value, xalign=1)
+            value_label.add_css_class("row-value")
+            value_label.set_selectable(True)
+
+            row.append(key_label)
+            row.append(value_label)
+
+            box.append(row)
 
         return box
 
