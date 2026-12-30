@@ -76,6 +76,10 @@ case "$1" in
         ;;
 
     settings)
+        exec xfce4-settings-manager
+        ;;
+
+    system)
         exec python3 /usr/share/slate/settings/main.py
         ;;
 

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=System Info
+Comment=Hardware, network, power and storage at a glance
+Exec=slate system
+Icon=computer
+Terminal=false
+Categories=System;
