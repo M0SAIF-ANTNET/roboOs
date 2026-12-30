@@ -97,10 +97,18 @@ case "$1" in
         echo "Slate command interface"
         echo
         echo "Usage:"
-        echo "  slate info"
-        echo "  slate doctor"
-        echo "  slate devices"
-        echo "  slate settings"
-        echo "  slate workspace"
+        echo "  slate info                 what this machine is"
+        echo "  slate doctor               check the tooling the system leans on"
+        echo "  slate devices              USB, PCI and network devices"
+        echo "  slate settings             open the settings manager"
+        echo "  slate workspace            the default workspace, ~/dev_ws"
+        echo "  slate app <cmd>            install, remove, list, search"
+        echo "  slate dev <cmd>            new, serve, ports, ip, logs, backup, size"
+        echo "  slate ask \"<words>\"         turn a sentence into one command"
+        echo "  slate sec [status|apply]   the security posture, and apply it"
+        echo "  slate win <cmd>            Windows programs (slatewin)"
+        echo "  slate update               full upgrade"
+        echo "  slate clean                autoremove and clean"
+        echo "  slate firstboot            run the first-boot setup again"
         ;;
 esac
