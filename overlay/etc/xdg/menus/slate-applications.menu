@@ -7,36 +7,26 @@
 
     <Menu>
         <Name>Development</Name>
-        <Directory>slate-development.directory</Directory>
-        <Include>
-            <Filename>slate-settings.desktop</Filename>
-            <Filename>slate-devices.desktop</Filename>
-            <Filename>slate-doctor.desktop</Filename>
-            <Filename>slate-workspace.desktop</Filename>
-        </Include>
-    </Menu>
-
-    <Menu>
-        <Name>Development</Name>
-        <Directory>slate-development.directory</Directory>
         <Include>
             <Filename>slate-terminal.desktop</Filename>
+            <Filename>slate-workspace.desktop</Filename>
+            <Filename>slate-devices.desktop</Filename>
+            <Filename>slate-doctor.desktop</Filename>
             <Filename>vim.desktop</Filename>
             <Filename>htop.desktop</Filename>
         </Include>
     </Menu>
 
     <Menu>
-        <Name>Hardware</Name>
-        <Directory>slate-hardware.directory</Directory>
+        <Name>Settings</Name>
         <Include>
+            <Filename>slate-settings.desktop</Filename>
             <Filename>pavucontrol.desktop</Filename>
         </Include>
     </Menu>
 
     <Menu>
         <Name>Applications</Name>
-        <Directory>slate-applications.directory</Directory>
         <Include>
             <Filename>slate-files.desktop</Filename>
             <Filename>slate-browser.desktop</Filename>
